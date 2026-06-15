@@ -1,0 +1,52 @@
+#pragma once
+#include <iostream>
+#include <iomanip>
+#include "clsGloball.h"
+#include <ctime>
+using namespace std;
+
+class clsScreen
+{
+protected :
+
+    static void _Time()
+    {
+        std::time_t now = std::time(nullptr);
+        std::tm local{};
+
+#if defined(_WIN32)              
+        localtime_s(&local, &now);
+#else                              
+        localtime_r(&now, &local);
+ #endif
+        cout << "\t\t\t\t\tUser Name : " << CurrentUser.UserName << endl;
+
+        std::cout << std::put_time(&local, "\t\t\t\t\tDate : %Y-%m-%d\n") << '\n';
+    }
+
+	static void _DrawScreenHeader(string Title = "" , string SubTitle = "")
+	{
+		cout << setw(37) << left << "" << "-------------------------------------\n\n";
+		cout << setw(37) << left << "" << Title << endl;
+		cout << setw(37) << left << "" << SubTitle << endl;
+		cout << setw(37) << left << "" << "-------------------------------------\n\n";
+
+        _Time();
+	}
+    static bool CheckAccessRights(clsUser::enMainMenuePermissions Permission)
+    {
+        if (!CurrentUser.CheckAccessPermission(Permission))
+        {
+            cout << "\t\t\t\t\t______________________________________";
+            cout << "\n\n\t\t\t\t\t  Access Denied! Contact your Admin.";
+            cout << "\n\t\t\t\t\t______________________________________\n\n";
+            return false;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+};
+

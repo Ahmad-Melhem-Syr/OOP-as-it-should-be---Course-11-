@@ -1,0 +1,75 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsInputValidate.h"
+using namespace std;
+
+class clsTransfer : protected clsScreen
+{
+private:
+
+	static void PrintClient(clsBankClient Client)
+	{
+		cout << "\nClient Card \n";
+
+		cout << "\n___________________\n";
+		cout << "\nFull Name       : " << Client.FullName();
+		cout << "\nAccount Number  : " << Client.AccountNumber;
+		cout << "\nPin Code        : " << Client.PinCode;
+		cout << "\nAccount Balance : " << Client.AccountBalance;
+		cout << "\n\n___________________\n";
+	}
+
+public:
+
+	static void ShowTransferScreen()
+	{
+		_DrawScreenHeader("\t\tTransfer Screen ");
+
+
+		cout << "\nPlease Enter Account Number to Transfer Fron ? "; string FromAccountNumber = clsInputValidate::ReadString();
+		while (!clsBankClient::IsEmptyExist(FromAccountNumber))
+		{
+			cout << "\nAccount number is not found, choose another one: ";
+			FromAccountNumber = clsInputValidate::ReadString();
+		}
+
+		clsBankClient FromClient = clsBankClient::FindClient(FromAccountNumber);
+		PrintClient(FromClient);
+
+		cout << "\n\nPlease Enter Account Number to Transfer To ? "; string ToAccountNumber = clsInputValidate::ReadString();
+		while (!clsBankClient::IsEmptyExist(ToAccountNumber))
+		{
+			cout << "\nAccount number is not found, choose another one: ";
+			ToAccountNumber = clsInputValidate::ReadString();
+		}
+
+		clsBankClient ToClient = clsBankClient::FindClient(ToAccountNumber);
+		PrintClient(ToClient);
+
+		cout << "\n\nEnter Transfer Amount ? "; double Amount = clsInputValidate::ReadDblNumber();
+
+		if (FromClient.AccountBalance >= Amount)
+		{
+			char Answer = 'Y'; cout << "\nAre you sure youe want to perform this Operation ? ", cin >> Answer;
+			if (toupper(Answer) == 'Y')
+			{
+				cout << "\nTransfer done successfuly .\n";
+				FromClient.Withdraw(Amount);
+				ToClient.Deposit(Amount);
+
+				PrintClient(FromClient);
+				PrintClient(ToClient);
+			}
+			else
+			{
+				cout << "\nOperation was cancelled ";
+			}
+		}
+		else
+		{
+			cout << "\nAmount Exceeds the avirabile Balance ! "; //Enter Another Amount ? , Amount = clsInputValidate::ReadDblNumber();;
+		}
+	}
+};
+

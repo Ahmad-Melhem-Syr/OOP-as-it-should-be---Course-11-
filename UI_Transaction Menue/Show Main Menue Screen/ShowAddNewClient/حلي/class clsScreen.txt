@@ -1,0 +1,19 @@
+#pragma once
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+class clsScreen
+{
+protected:
+
+	static void _DrawScreenHeader(string Titel = "", string SubTitel = "")
+	{
+		cout << "\t\t\t--------------------------------------------------------\n";
+		cout << "\t\t\t\t\t\t" << SubTitel << endl;
+		cout << "\t\t\t\t\t\t" << Titel << endl;
+		cout << "\t\t\t--------------------------------------------------------\n";
+	}
+
+};
+

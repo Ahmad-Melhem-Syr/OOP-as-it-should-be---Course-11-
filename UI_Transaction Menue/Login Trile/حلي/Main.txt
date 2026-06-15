@@ -1,0 +1,13 @@
+#include <iostream>
+#include "clsMainScreen.h"
+#include "clsLogin.h"
+using namespace std;
+
+int main()
+{
+	//clsMainScreen::ShowMainMenue();
+	
+	clsLogin::ShowLoginScreen();
+	
+	system("pause > 0");
+}

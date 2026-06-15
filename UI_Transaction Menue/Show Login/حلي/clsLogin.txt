@@ -1,0 +1,46 @@
+#pragma once
+#include <iostream>
+#include "clsUser.h"
+#include "clsScreen.h"
+#include "clsMainScreen.h"
+#include "clsGloball.h"
+using namespace std;
+
+class clsLogin : protected clsScreen
+{
+private:
+
+	static void _Login()
+	{
+		bool LoginFind = false;
+		string UserName, Password;
+
+		do
+		{
+			if (LoginFind)
+			{
+				cout << "\n\nInvalid User Name / Password ! \n";
+			}
+
+			cout << "\nPlease Enter User Name ? ", cin >> UserName;
+			cout << "\nPlease Enter Password ? ", cin >> Password;
+
+			CurrentUser = clsUser::Find(UserName, Password,"User.txt");
+			LoginFind   = CurrentUser.IsEmpty();
+
+		} while (LoginFind);
+
+		clsMainScreen::ShowMainMenue();
+	}
+
+public:
+
+	static void ShowLoginScreen()
+	{
+		system("cls");
+		_DrawScreenHeader("\t\tLogin Out");
+		_Login();
+	}
+	
+};
+

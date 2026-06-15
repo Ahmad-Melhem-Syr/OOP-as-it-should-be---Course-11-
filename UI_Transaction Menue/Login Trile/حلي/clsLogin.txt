@@ -1,0 +1,58 @@
+#pragma once
+#include <iostream>
+#include "clsUser.h"
+#include "clsScreen.h"
+#include "clsMainScreen.h"
+#include "clsGloball.h"
+using namespace std;
+
+class clsLogin : clsScreen
+{
+private:
+
+	static void _Login()
+	{
+		bool LoginFind = false;
+		string UserName, Password;
+		short Counter = 3;
+
+		do
+		{
+
+			if (LoginFind)
+			{
+				cout << "\n\nInvalid User Name / Password ! \n";
+				cout << "\nYou Have " << Counter << " Triais to Login ! " << endl;
+			}
+
+			cout << "\nPlease Enter User Name ? ", cin >> UserName;
+			cout << "\nPlease Enter Password  ? ", cin >> Password;
+
+			CurrentUser = clsUser::Find(UserName, Password, "User.txt");
+			LoginFind   = CurrentUser.IsEmpty();
+			Counter--;
+
+			if (Counter == 0 && LoginFind)
+			{
+				cout << "\nYou Have " << Counter << " Triais to Login ! " << endl;
+				cout << "\nYou are Locked after 3 feild trails  " << endl;
+				return;
+			}
+		
+		} while (LoginFind);
+
+		
+		clsMainScreen::ShowMainMenue();
+	}
+
+public:
+
+	static void ShowLoginScreen()
+	{
+		system("cls");
+		_DrawScreenHeader("\t\tLogin Screen");
+		short Counter = 3;
+		_Login();
+	}
+
+};

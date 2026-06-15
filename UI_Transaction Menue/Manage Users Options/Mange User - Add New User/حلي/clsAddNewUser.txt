@@ -1,0 +1,93 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsUser.h"
+#include "clsInputValidate.h"
+
+class clsAddNewUser : protected clsScreen
+{
+private:
+
+    static void _ReadUserInfo(clsUser& UpdateUser)
+    {
+
+        cout << "\nEnter FirstName: ";
+        UpdateUser.FirstName = clsInputValidate::ReadString();
+
+        cout << "\nEnter LastName: ";
+        UpdateUser.LastName = clsInputValidate::ReadString();
+
+        cout << "\nEnter Email: ";
+        UpdateUser.Email = clsInputValidate::ReadString();
+
+        cout << "\nEnter Phone: ";
+        UpdateUser.Phone = clsInputValidate::ReadString();
+
+        cout << "\nEnter Password: ";
+        UpdateUser.Password = clsInputValidate::ReadString();
+        
+        cout << "\nEnter Permissions: ";
+        UpdateUser.Permissions = clsInputValidate::ReadFloatNumber();
+    }
+
+    static void _PrintUser(clsUser User)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirst Name  : " << User.FirstName;
+        cout << "\nLast Name   : " << User.LastName;
+        cout << "\nFull Name   : " << User.FullName();
+        cout << "\nEmail       : " << User.Email;
+        cout << "\nPhone       : " << User.Phone;
+        cout << "\nUser Name   : " << User.UserName;
+        cout << "\nPassword    : " << User.Password;
+        cout << "\nPermissions : " << User.Permissions;
+        cout << "\n___________________\n";
+
+    }
+
+public:
+
+    static void AddNewUser()
+    {
+        string Title = "\t\tAdd New User ";
+        _DrawScreenHeader(Title);
+        string UserName;
+
+        cout << "\nPlease Enter Client User Name ? ", UserName = clsInputValidate::ReadString();
+
+        while (clsUser::IsUserExist(UserName))
+        {
+            cout << "\nUser Name is found, choose another one: ";
+            UserName = clsInputValidate::ReadString();
+        }
+
+        clsUser AddNewUser = clsUser::GetAddNewUserObject(UserName);
+        _ReadUserInfo(AddNewUser);
+
+        clsUser::enSaveResults SaveResult = AddNewUser.Save();
+
+        switch (SaveResult)
+        {
+        case clsUser::enSaveResults::SaveFileEmptyModeObject:
+        {
+            cout << "\nError User Name was not saved because its Empty ";
+        }
+        break;
+        case clsUser::enSaveResults::SaveFailAccountNumberExist:
+        {
+            cout << "\nUser Name is found , choose another one . ";
+        }
+        break;
+        case clsUser::enSaveResults::SaveSuccssesfuly:
+        {
+            _PrintUser(AddNewUser);
+            cout << "\nAdd New User Sucssesfuly :-) " << endl;
+        }
+        break;
+        }
+
+    }
+
+};
+

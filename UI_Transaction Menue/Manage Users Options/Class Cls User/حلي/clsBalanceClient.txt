@@ -1,0 +1,57 @@
+#pragma once
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include "clsUtil.h"
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
+#include "clsScreen.h"
+using namespace std;
+
+class clsBalanceClient : protected clsScreen
+{
+private:
+
+	static void PrintClientRecordLine(clsBankClient Client)
+	{
+		cout << clsBankClient::Tabs(4) << "|" << setw(19) << left << Client.AccountNumber;
+		cout << "|" << setw(21) << left << Client.FullName();
+		cout << "|" << setw(17) << left << Client.AccountBalance << "|";
+	}
+
+public:
+
+	static void ShowClientList()
+	{
+		int TotalBalance = 0;
+		vector <clsBankClient> vClient = clsBankClient::GetClientsList();
+		_DrawScreenHeader("\t\tBalance Client ","\t\tClient List (" + to_string(vClient.size()) + ") .\n");
+
+		cout << "\n\n";
+		cout << clsBankClient::Tabs(4) << "-------------------------------------------------------------\n";
+		cout << clsBankClient::Tabs(4) << "| " << setw(18) << left << "Account Number";
+		cout << "| " << setw(20) << left << "Full Name";
+		cout << "| " << setw(12) << left << "Account Balance |\n";
+		cout << clsBankClient::Tabs(4) << "-------------------------------------------------------------\n\n";
+
+		if (vClient.size() == 0)
+		{
+			cout << clsBankClient::Tabs(7) << "\t\tNo Clients Available In the System !\n";
+
+		}
+		else
+		{
+			for (clsBankClient& C : vClient)
+			{
+				PrintClientRecordLine(C);
+				TotalBalance += C.AccountBalance;
+				cout << "\n";
+			}
+		}
+		cout << clsBankClient::Tabs(4) << "-------------------------------------------------------------\n\n";
+
+		cout << clsBankClient::Tabs(7) << "Total Balance is : " << to_string(TotalBalance) << endl;
+		cout << clsBankClient::Tabs(5) << clsUtil::NumberToText(TotalBalance) << endl;
+	}
+};
+

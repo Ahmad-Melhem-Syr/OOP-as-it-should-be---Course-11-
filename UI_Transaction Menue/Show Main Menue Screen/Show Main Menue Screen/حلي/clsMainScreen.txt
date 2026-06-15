@@ -1,0 +1,164 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsInputValidate.h"
+using namespace std;
+
+class clsMainScreen : protected clsScreen
+{
+private:
+
+
+	static string _Tabs(short t)
+	{
+		string T = "\t";
+
+		for (short i = 0; i < t; i++)
+		{
+			cout << T;
+		}
+		return T;
+	}
+
+	enum enShowMainMenue { eClientList = 1 , eAddNew = 2 , eUpdate = 3 , eDelete = 4 , eFind = 5 ,eTransactions = 6 , eManage = 7 , LogOut = 8 };
+
+	static short _ReadMainMenueOptions()
+	{
+		short Choice = 0;
+		cout <<_Tabs(2) << "Choose what do you whant to do [1 to 8] ? " , Choice = clsInputValidate::ReadShortNumberBetween(1, 8);
+		return Choice;
+	}
+
+	static void _GoBackToMainMenue()
+	{
+		cout << "\n\nPlease any key to go back to Main Memue . . . \n";
+		system("pause > 0");
+		ShowMainMenueScreen();
+	}
+
+	static void _ShowAllClientsScreen()
+	{
+		system("cls");
+		cout << "\nShow All Clients Screen will be here . . . \n";
+	}
+
+	static void _ShowAddNewClientsScreen()
+	{
+		system("cls");
+		cout << "\nShow Add New Clients Screen will be here . . . \n";
+	}
+
+	static void _ShowUpdateClientsScreen()
+	{
+		system("cls");
+		cout << "\nShow Update Clients Screen will be here . . . \n";
+	}
+
+	static void _ShowDeleteClientsScreen()
+	{
+		system("cls");
+		cout << "\nShow Delete Clients Screen will be here . . . \n";
+	}
+
+	static void _ShowFindClientsScreen()
+	{
+		system("cls");
+		cout << "\nShow Find Clients Screen will be here . . . \n";
+	}
+
+	static void _ShowTransactionsMenue()
+	{
+		system("cls");
+		cout << "\nShow Transactions Menue will be here . . . \n";
+	}
+
+	static void _ShowManageUserMenue()
+	{
+		system("cls");
+		cout << "\nShow Manage User Menue will be here . . . \n";
+	}
+
+	static void _ShowEndScreen()
+	{
+		system("cls");
+		cout << "\nEnd Screen will be here . . . \n";
+	}
+
+	static void _PerformMainMenueOption(enShowMainMenue ChoiceMenue)
+	{
+		switch (ChoiceMenue)
+		{
+		case enShowMainMenue::eClientList:
+		{
+			_ShowAllClientsScreen();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::eAddNew:
+		{
+			_ShowAddNewClientsScreen();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::eUpdate:
+		{
+			_ShowUpdateClientsScreen();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::eDelete:
+		{
+			_ShowDeleteClientsScreen();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::eFind:
+		{
+			_ShowFindClientsScreen();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::eTransactions:
+		{
+			_ShowTransactionsMenue();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::eManage:
+		{
+			_ShowManageUserMenue();
+			_GoBackToMainMenue();
+		}
+		break;
+		case enShowMainMenue::LogOut:
+		{
+			_ShowEndScreen();
+			_GoBackToMainMenue();
+		}
+		break;
+		}
+	}
+
+public:
+
+	static void ShowMainMenueScreen()
+	{
+		system("cls");
+		_DrawScreenHeader("\t", "Main Screen");
+
+		cout << _Tabs(2)  << "========================================================\n\n";
+		cout << _Tabs(5) << "Main Menue\n\n";
+		cout << _Tabs(2) << "========================================================\n\n";
+		cout << _Tabs(2) << "  [1] Show Client List.\n";
+		cout << _Tabs(2) << "  [2] Add New Client.\n";
+		cout << _Tabs(2) << "  [3] Update Client.\n";
+		cout << _Tabs(2) << "  [4] Delete Client.\n";
+		cout << _Tabs(2) << "  [5] Find Client.\n";
+		cout << _Tabs(2) << "  [6] Transactions.\n";
+		cout << _Tabs(2) << "  [7] Manage Users.\n";
+		cout << _Tabs(2) << "  [8] LogOut.\n";
+		cout << _Tabs(2) << "========================================================\n\n";
+		_PerformMainMenueOption((enShowMainMenue)_ReadMainMenueOptions());
+	}
+};
+

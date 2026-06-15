@@ -1,0 +1,58 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsUser.h"
+#include <string>
+
+using namespace std;
+
+class clsListUser : protected clsScreen
+{
+private:
+
+	static void _PrintUserRecordLine(clsUser User)
+	{
+		cout << setw(8) << left << "" << "|" << setw(19) << left << User.UserName;
+		cout << "|" << setw(21) << left << User.FullName();
+		cout << "|" << setw(20) << left << User.Email;
+		cout << "|" << setw(13) << left << User.Phone;
+		cout << "|" << setw(11) << left << User.Password;
+		cout << "|" << setw(17) << left << to_string(User.Permissions) << "|";
+	}
+
+public:
+
+	static void ShowUserList()
+	{
+		vector <clsUser> vUser = clsUser::GetUserList();
+		string Title = "\t     User List Screen ";
+		string SubTitle = "\t     User List (" + to_string(vUser.size()) + ") \n";
+		_DrawScreenHeader(Title, SubTitle);
+
+		cout << setw(8) << left << "" << "------------------------------------------------------------------------------------------------------------\n";
+		cout << setw(8) << left << "" << "| " << setw(18) << left << "User Name";
+		cout << "| " << setw(20) << left << "Full Name";
+		cout << "| " << setw(19) << left << "Email";
+		cout << "| " << setw(12) << left << "Phone";
+		cout << "| " << setw(10) << left << "Password";
+		cout << "| " << setw(12) << left << "Permissions     |\n";
+		cout << setw(8) << left << "" << "------------------------------------------------------------------------------------------------------------\n";
+
+		if (vUser.size() == 0)
+		{
+			cout << "\n\n\t\t\t\t\tNo Users Available In the System!\n\n";
+
+		}
+		else
+		{
+			for (clsUser& C : vUser)
+			{
+				_PrintUserRecordLine(C);
+				cout << "\n";
+			}
+		}
+		cout << setw(8) << left << "" << "------------------------------------------------------------------------------------------------------------\n";
+	}
+
+};
+

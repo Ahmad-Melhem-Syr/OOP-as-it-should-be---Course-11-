@@ -1,0 +1,112 @@
+#pragma once
+#include <iostream>
+#include "clsDate.h"
+using namespace std;
+
+class clsInputValidate
+
+{
+public:
+
+	static bool IsNumberBeteen(int Number, int Min, int Max)
+	{
+		return (Number >= Min || Number <= Max);
+	}
+
+	static bool IsNumberBeteen(float Number, float Min, float Max)
+	{
+		return (Number >= Min || Number <= Max);
+	}
+
+	static bool IsNumberBeteen(double Number, double Min, double Max)
+	{
+		return (Number >= Min || Number <= Max);
+	}
+
+	static bool IsDateBetween(clsDate Number, clsDate Min, clsDate Max)
+	{
+		return (clsDate::IsDate1AfterDate2(Number, Min) || clsDate::IsDate1EqualDate2(Number, Min)) &&
+			   (clsDate::IsDate1BeforeDate2(Number, Max) || clsDate::IsDate1EqualDate2(Number, Max)) || (!(IsDateBetween(Number, Min, Max)));
+	}
+
+	static int ReadIntNumber(string Message)
+	{
+			int Number;
+			cout << "\nPlease enter a number ? ", cin >> Number;
+			
+			while (cin.fail())
+			{
+				// user didn't input a number
+				cin.clear();
+				cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+				cout << Message << endl;
+				cin >> Number;
+			}
+			return Number;
+	}
+
+	static double ReadDoubleNumber(string Message)
+	{
+		double Number;
+		cout << "Please enter a double number ? ", cin >> Number;
+
+		while (cin.fail())
+		{
+			// user didn't input a number
+			cin.clear();
+			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+			cout << Message << endl;
+			cin >> Number;
+		}
+		return Number;
+	}
+
+	static int ReadIntNumberBetween(int From , int To , string Message)
+	{
+		int Number;
+		
+		do
+		{
+			cout << "Please enter a number between " << From << " and " << To << " " , cin >> Number;
+
+			while (cin.fail())
+			{
+				// user didn't input a number
+				cin.clear();
+				cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+				cout << Message << endl;
+				cin >> Number;
+			}
+		} while (Number < From || Number > To);
+
+		return Number;
+	}
+
+	static double ReadDoubleNumberBetween(double From, double To, string Message)
+	{
+		double Number;
+
+		do
+		{
+			cout << "Please enter a number between " << From << " and " << To << " ", cin >> Number;
+
+			while (cin.fail())
+			{
+				// user didn't input a number
+				cin.clear();
+				cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+				cout << Message << endl;
+				cin >> Number;
+			}
+		} while (Number < From || Number > To);
+
+		return Number;
+	}
+
+
+	static bool IsValidDate(clsDate Date)
+	{
+		return clsDate::IsValidDate(Date);
+	}
+};
+

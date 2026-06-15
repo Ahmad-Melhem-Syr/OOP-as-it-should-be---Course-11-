@@ -1,0 +1,52 @@
+#pragma once
+#include <iostream>
+#include <cctype>
+#include <iomanip>
+#include "clsBankClient.h"
+using namespace std;
+class clsClientScreen : protected clsScreen
+{
+private:
+
+	static void PrintClientRecordLine(clsBankClient Client)
+	{
+		cout << "| " << left << setw(15) << Client.AccountNumber;
+		cout << "| " << left << setw(23) << Client.FullName();
+		cout << "| " << left << setw(17) << Client.Email;
+		cout << "| " << left << setw(20) << Client.Phone;
+		cout << "| " << left << setw(10) << Client.PinCode;
+		cout << "| " << left << setw(10) << Client.AccountBalance << "      |";
+	}
+
+public:
+
+	static void ShowClientList()
+	{
+		vector <clsBankClient> vClients = clsBankClient::GetClientsList();
+		string Title    = "Client List Screen";
+		string SubTitle = "(" + to_string(vClients.size()) + ") Clients . \n";
+		_DrawScreenHeader(Title,SubTitle);
+
+		cout << "\n-----------------------------------------------------------------------------------------------------------------\n";
+		cout << "| " << left << setw(10) << "Account Number ";
+		cout << "| " << left << setw(23) << "Name ";
+		cout << "| " << left << setw(17) << "Email ";
+		cout << "| " << left << setw(20) << "Phone ";
+		cout << "| " << left << setw(10) << "Pin Code ";
+		cout <<  "| " << left << setw(10) << "Account Balance |";
+		cout << "\n-----------------------------------------------------------------------------------------------------------------\n";
+		if (vClients.size() == 0)
+		{
+			cout << clsBankClient::Tabs(4) << "Sorry, there are no clients.\n\n";
+		}
+		else
+		{
+			for (clsBankClient& C : vClients)
+			{
+				PrintClientRecordLine(C);
+				cout << "\n";
+			}
+		}
+		cout << "-----------------------------------------------------------------------------------------------------------------\n";
+	}
+};

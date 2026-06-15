@@ -1,0 +1,52 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include "clsUtil.h"
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
+using namespace std;
+void PrintClientRecordLine(clsBankClient Client)
+{
+	cout << clsBankClient::Tabs(4)  << "|" << setw(19) << left << Client.AccountNumber;
+	cout << "|" << setw(21) << left << Client.FullName();
+	cout << "|" << setw(17) << left << Client.AccountBalance << "|";
+}
+
+void ShowClientList()
+{
+	int TotalBalance = 0;
+
+	vector <clsBankClient> vClient = clsBankClient::GetClientsList();
+	cout << clsBankClient::Tabs(7)   << "Client List (" << to_string(vClient.size()) << ") .";
+	cout << "\n\n";
+	cout << clsBankClient::Tabs(4)   << "-------------------------------------------------------------\n";
+	cout << clsBankClient::Tabs(4)   << "| " << setw(18) << left << "Account Number";
+	cout << "| " << setw(20) << left << "Full Name";
+	cout << "| " << setw(12) << left << "Account Balance |\n";
+	cout << clsBankClient::Tabs(4)   << "-------------------------------------------------------------\n\n";
+
+	if (vClient.size() == 0)
+	{
+		cout << clsBankClient::Tabs(7)<< "No Clients Available In the System!";
+
+	}
+	else
+	{
+		for (clsBankClient& C : vClient)
+		{
+			PrintClientRecordLine(C);
+			TotalBalance += C.AccountBalance;
+			cout << "\n";
+		}
+	}
+	cout << clsBankClient::Tabs(4) << "-------------------------------------------------------------\n\n";
+
+	cout << clsBankClient::Tabs(7) << "Total Balance is : " << to_string(TotalBalance) << endl;
+	cout << clsBankClient::Tabs(5) << clsUtil::NumberToText(TotalBalance) << endl;
+}
+
+int main()
+{
+	ShowClientList();
+	system("pause > 0");
+}

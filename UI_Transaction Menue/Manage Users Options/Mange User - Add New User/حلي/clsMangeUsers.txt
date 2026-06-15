@@ -1,0 +1,127 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsInputValidate.h"
+#include "clsListUser.h"
+#include "clsAddNewUser.h"
+using namespace std;
+
+class clsMangeUsers : protected clsScreen
+{
+private:
+
+enum _enMangeUsersOptions { eListUsers = 1 , eAddNewUsers = 2 , eDeleteUsers = 3 , eUpdateUsers = 4 , eFindUsers = 5 , eMainMenue = 6 };
+
+static short _ReadMainMenueOption()
+{
+	short Choice = 0;
+
+	cout << setw(37) << left << "" << "Choose what do you want to do [1 to 6] ? ", Choice = clsInputValidate::ReadShortNumberBetween(1, 6, "\nInvalid Number , Enter Again !");
+	return Choice;
+}
+
+static  void _GoBackToMangeUsersMainMenue()
+{
+	cout << setw(37) << left << "" << "\n\tPress any key to go back to Mange Users Menue...\n";
+
+	system("pause>0");
+	ShowMangeUsersOptionsMenue();
+}
+
+
+static void _ShowMangeFindUsers()
+{
+	cout << "\nMange Find Users Client Screen Will be here...\n";
+}
+
+static void _ShowMangeUpdateUsers()
+{
+	cout << "\nMange Update Users  Client Screen Will be here...\n";
+}
+
+static void _ShowMangeDeletetUsers()
+{
+	cout << "\nMange Delete Users  Client Screen Will be here...\n";
+}
+
+static void _ShowMangeAddNewUsers()
+{
+	//cout << "\nMange Add New Users Client Screen Will be here...\n";
+	clsAddNewUser::AddNewUser();
+}
+
+static void _ShowMangeListUsers()
+{
+	//cout << "\nMange Users List Client Screen Will be here...\n";
+	clsListUser::ShowUserList();
+}
+
+static void _PerFormMangeUsersMainMenueOption(_enMangeUsersOptions MangeUsersChoice)
+{
+	switch (MangeUsersChoice)
+	{
+	case _enMangeUsersOptions::eListUsers:
+	{
+		system("cls");
+		_ShowMangeListUsers();
+		_GoBackToMangeUsersMainMenue();
+	}
+	break;
+	case _enMangeUsersOptions::eAddNewUsers:
+	{
+		system("cls");
+		_ShowMangeAddNewUsers();
+		_GoBackToMangeUsersMainMenue();
+	}
+	break;
+	case _enMangeUsersOptions::eDeleteUsers:
+	{
+		system("cls");
+		_ShowMangeDeletetUsers();
+		_GoBackToMangeUsersMainMenue();
+	}
+	break;
+	case _enMangeUsersOptions::eUpdateUsers:
+	{
+
+		system("cls");
+		_ShowMangeUpdateUsers();
+		_GoBackToMangeUsersMainMenue();
+	}
+	break;
+	case _enMangeUsersOptions::eFindUsers:
+	{
+		system("cls");
+		_ShowMangeFindUsers();
+		_GoBackToMangeUsersMainMenue();
+	}
+	break;
+	case _enMangeUsersOptions::eMainMenue:
+	{
+		break;
+	}
+	break;
+	}
+}
+
+public:
+
+	static void ShowMangeUsersOptionsMenue()
+	{
+		system("cls");
+		_DrawScreenHeader("\t  Mange Users Options Screen");
+
+		cout << setw(37) << left << "" << "=====================================\n";
+		cout << setw(37) << left << "" << "\t\tMange Users Menue\n";
+		cout << setw(37) << left << "" << "=====================================\n";
+		cout << setw(37) << left << "" << "[1] List Users\n";
+		cout << setw(37) << left << "" << "[2] Add New Users\n";
+		cout << setw(37) << left << "" << "[3] Delete Users\n";
+		cout << setw(37) << left << "" << "[4] Update Users\n";
+		cout << setw(37) << left << "" << "[5] Find Users\n";
+		cout << setw(37) << left << "" << "[6] Main Menue\n";
+		cout << setw(37) << left << "" << "=====================================\n";
+		_PerFormMangeUsersMainMenueOption((_enMangeUsersOptions)_ReadMainMenueOption());
+	}
+};
+

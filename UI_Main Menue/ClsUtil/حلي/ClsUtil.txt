@@ -1,0 +1,204 @@
+#pragma once
+#include <iostream>
+#include "clsDate.h"
+using namespace std;
+
+class clsUtil
+{
+public:
+
+	static int RandomNumber(int From, int To)
+	{
+		//Function to generate a random number 
+		int randNum = rand() % (To - From + 1) + From;
+		return randNum;
+	}
+
+
+	static void Srand()
+	{
+		srand((unsigned)time(NULL));
+	}
+
+	static void FillMatrixWhithRandomNumber(int Array[3], short Length, short RandOne, short RandTwo)
+	{
+		for (int i = 0; i < Length; i++)
+		{
+			Array[i] = RandomNumber(RandOne, RandTwo);
+		}
+	}
+
+	static string EncryptText(string Text, short EnctyptionKey)
+	{
+		for (int i = 0; i <= Text.length(); i++)
+		{
+			Text[i] = char((int)Text[i] + EnctyptionKey);
+		}
+		return Text;
+	}
+
+	static string DecryptText(string Text, short EnctyptionKey)
+	{
+		for (int i = 0; i <= Text.length(); i++)
+		{
+			Text[i] = char((int)Text[i] - EnctyptionKey);
+		}
+		return Text;
+	}
+
+	enum enChar { SmallLetter = 1, CapitalLetter = 2, SpecialCharacter = 3, Digit = 4, Mix = 5 };
+
+	static char EnumChar(enChar Char)
+	{
+		switch (Char)
+		{
+		case enChar::SmallLetter:
+			return char(RandomNumber(97, 122));
+			break;
+		case enChar::CapitalLetter:
+			return char(RandomNumber(65, 90));
+			break;
+		case enChar::SpecialCharacter:
+			return char(RandomNumber(33, 47));
+			break;
+		case enChar::Digit:
+			return char(RandomNumber(48, 57));
+			break;
+		case enChar::Mix:
+			return EnumChar(enChar(RandomNumber(1, 3)));
+		default:
+			break;
+		}
+	}
+
+	static string GenaratWord(enChar Char, short Length)
+	{
+		string Word;
+
+		for (int i = 1; i <= Length; i++)
+		{
+			Word = Word + EnumChar(Char);
+		}
+		return Word;
+	}
+
+	static string GenaratKey(enChar Char)
+	{
+		string Key = "";
+
+		Key = Key + GenaratWord(Char, 4) + "_";
+		Key = Key + GenaratWord(Char, 4) + "_";
+		Key = Key + GenaratWord(Char, 4) + "_";
+		Key = Key + GenaratWord(Char, 4) + "_";
+
+		return Key;
+	}
+
+	static void GenaratKeys(enChar Char, int NumberOfKeys)
+	{
+		for (int i = 1; i <= NumberOfKeys; i++)
+		{
+			cout << " Key : [" << i << "] :";
+			cout << GenaratKey(Char) << endl;
+
+		}
+
+	}
+
+	static void ShuffleArray(int arr[100], int ArryLength)
+	{
+		for (int i = 0; i < ArryLength; i++)
+		{
+			Swap(arr[RandomNumber(1, ArryLength) - 1], arr[RandomNumber(1, ArryLength) - 1]);
+		}
+	}
+
+	static void ShuffleArray(string arr[100], int ArryLength)
+	{
+		for (int i = 0; i < ArryLength; i++)
+		{
+			Swap(arr[RandomNumber(1, ArryLength) - 1], arr[RandomNumber(1, ArryLength) - 1]);
+		}
+	}
+
+	static void Swap(int& A, int& B)
+	{
+		int Temp;
+
+		Temp = A;
+		A = B;
+		B = Temp;
+	}
+
+	static void Swap(float& A, float& B)
+	{
+		float Temp;
+
+		Temp = A;
+		A = B;
+		B = Temp;
+	}
+
+	static void Swap(string& A, string& B)
+	{
+		string Temp;
+
+		Temp = A;
+		A = B;
+		B = Temp;
+	}
+
+	static void Swap(clsDate& A, clsDate& B)
+	{
+		clsDate Temp;
+
+		Temp = A;
+		A = B;
+		B = Temp;
+	}
+
+
+	static char GetRandomCatacter(enChar CharType)
+	{
+		switch (CharType)
+		{
+		case enChar::SmallLetter:
+			return char(RandomNumber(97, 122));
+			break;
+		case enChar::CapitalLetter:
+			return char(RandomNumber(65, 90));
+			break;
+		case enChar::SpecialCharacter:
+			return char(RandomNumber(33, 47));
+			break;
+		case enChar::Digit:
+			return char(RandomNumber(48, 57));
+			break;
+		case enChar::Mix:
+			return GetRandomCatacter(enChar(RandomNumber(1, 3)));
+		default:
+			break;
+		}
+	}
+
+
+	static void FillArrayWhithKey(string Array[100], int ArrayLength, enChar Char)
+	{
+		for (int i = 0; i < ArrayLength; i++)
+		{
+			Array[i] = GenaratKey(Char);
+		}
+	}
+
+	static string  Tabs(short NumberOfTabs)
+	{
+		string t = "";
+		for (int i = 1; i < NumberOfTabs; i++)
+		{
+			t = t + "\t";
+			cout << t;
+		}
+		return t;
+	}
+};
+

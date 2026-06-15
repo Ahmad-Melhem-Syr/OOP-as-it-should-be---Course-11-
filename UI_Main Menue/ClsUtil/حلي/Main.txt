@@ -1,0 +1,111 @@
+#include <iostream>
+#include "clsUtil.h"
+#include "clsDate.h"
+using namespace std;
+
+int main()
+{
+	clsUtil Util;
+	int Array3[5];
+
+	cout << "Srand                             : \n", clsUtil::Srand();
+
+	cout << "Random Number                     : " << clsUtil::RandomNumber(1, 10) << endl;
+
+	cout << "Get Random Catacter               : " << clsUtil::GetRandomCatacter(clsUtil::Mix) << endl;
+
+	cout << "Genarat Word                      : " << clsUtil::GenaratWord(clsUtil::Mix, 8) << endl;
+
+	cout << "Genarat Key                       : " << clsUtil::GenaratKey(clsUtil::Mix) << endl;
+
+	cout << "\nGenaratKeys                       : \n\n", clsUtil::GenaratKeys(clsUtil::Mix, 10);
+
+
+
+
+	cout << "\nFill Matrix Whith Random Number : ", clsUtil::FillMatrixWhithRandomNumber(Array3, 5, 20, 50);
+
+	for (short i = 0; i < 5; i++)
+	{
+		cout << Array3[i] << " ";
+	}
+
+	string Arraystring[5];
+
+	cout << "\nFill Array Whith Key            : ", clsUtil::FillArrayWhithKey(Arraystring, 5, clsUtil::Mix);
+
+	for (short i = 0; i < 5; i++)
+	{
+		cout << Arraystring[i] << " ";
+	}
+
+
+
+
+
+	int Array[5] = { 1,2,3,4,5 };
+
+	cout << "\n\nShuffleArray int      : ", clsUtil::ShuffleArray(Array, 5);
+
+	for (short i = 0; i < 5; i++)
+	{
+		cout << Array[i] << "  ";
+	}
+
+	string ArrayString[5] = { "A","B","C","D","E" };
+
+	cout << "\nShuffleArray String   : ", clsUtil::ShuffleArray(ArrayString, 5);
+
+	for (short i = 0; i < 5; i++)
+	{
+		cout << ArrayString[i] << "  ";
+	}
+
+
+
+
+
+
+	int A = 10, B = 20;
+
+	cout << "\n\nSwap int      : ", clsUtil::Swap(A, B);
+	cout << "A = " << A << "   | " << "B = " << B << endl;
+
+	float C = 10.1, D = 11.1;
+
+	cout << "Swap Float    : ", clsUtil::Swap(C, D);
+
+	cout << "C = " << C << " | " << "D = " << D << endl;
+
+
+	string E = "E", F = "F";
+
+	cout << "Swap String   : ", clsUtil::Swap(E, F);
+
+	cout << "E = " << E << "    | " << "F = " << F << endl;
+
+	clsDate D1(1, 1, 2022); clsDate D2(2, 2, 2023);
+
+	cout << "Swap cls Util : ", clsUtil::Swap(D1,D2);
+
+
+
+	const short EncryptKey = 2;
+	string Text = "Joudy Melhem";
+	string TextAfterEncrypt, TextAfterDecryet;
+
+
+	cout << "\n\nText : " << Text << endl;
+
+	TextAfterEncrypt = clsUtil::EncryptText(Text, EncryptKey);
+
+	TextAfterDecryet = clsUtil::DecryptText(TextAfterEncrypt, EncryptKey);
+
+	cout << "Text After Encrypt : " << TextAfterEncrypt << endl;
+	cout << "Text After Decryet : " << TextAfterDecryet << endl;
+
+	cout << "Tabs string : " << clsUtil::Tabs(1) << "Tabs String : " << endl;
+
+	system("pause > 0");
+
+}

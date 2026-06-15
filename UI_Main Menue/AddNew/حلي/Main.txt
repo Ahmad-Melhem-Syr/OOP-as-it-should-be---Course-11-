@@ -1,0 +1,62 @@
+#include <iostream>
+#include "clsBankClient.h"
+using namespace std;
+
+void ReadClientInfo(clsBankClient& Client)
+{
+    cout << "\nEnter FirstName: ";
+    Client.FirstName = clsInputValidate::ReadString();
+
+    cout << "\nEnter LastName: ";
+    Client.LastName = clsInputValidate::ReadString();
+
+    cout << "\nEnter Email: ";
+    Client.Email = clsInputValidate::ReadString();
+
+    cout << "\nEnter Phone: ";
+    Client.Phone = clsInputValidate::ReadString();
+
+    cout << "\nEnter PinCode: ";
+    Client.PinCode = clsInputValidate::ReadString();
+
+    cout << "\nEnter Account Balance: ";
+    Client.AccountBalance = clsInputValidate::ReadFloatNumber();
+}
+
+void AddNew()
+{
+    string AccountNumber;
+    cout << "\nPlease Enter Account Number ? ", AccountNumber = clsInputValidate::ReadString();
+    while (clsBankClient::IsExistClient(AccountNumber))
+    {
+        cout << "\nAccount Number is found , choose another one . ";
+        AccountNumber = clsInputValidate::ReadString();
+    }
+
+    clsBankClient NewClient = clsBankClient::GetAddNewClientObject(AccountNumber);
+    ReadClientInfo(NewClient);
+
+    clsBankClient::enSaveResult SaveResults = NewClient.Save();
+
+    switch (SaveResults)
+    {
+    case clsBankClient::enSaveResult::SaveEmptyMode:
+        cout << "\nError Account was not saved because its Empty ";
+        break;
+
+    case clsBankClient::enSaveResult::SaveFailAccountNumberExist:
+        cout << "\nAccount Number is found , choose another one . ";
+        break;
+
+    case clsBankClient::enSaveResult::SaveModeSuccsessfuly:
+        NewClient.Print();
+        cout << "Add New Client Sucssesfuly :-) " << endl;
+        break;
+    }
+}
+
+int main()
+{
+    AddNew();
+	system("pause > 0");
+}

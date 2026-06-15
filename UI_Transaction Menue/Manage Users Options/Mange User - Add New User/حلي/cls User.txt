@@ -1,0 +1,308 @@
+#pragma once
+#include <iostream>
+#include "clsPerson.h"
+#include <fstream>
+#include <string>
+#include <vector>
+#include "clsString.h"
+using namespace std;
+
+class clsUser : public clsPerson
+{
+private:
+
+	enum _enMode { eEmptyMode = 0 , eUpdateMode = 1 , eAddNewMode = 2 };
+	_enMode _Mode;
+	string _UserName;
+	string _Password;
+	int _Permissions;
+	bool _MarkForDeleted = false;
+
+	static clsUser ConvertLinetoUserObject(string Line, string Sparetor = "#//#")
+	{
+		vector <string> vUser = clsString::Split(Line, Sparetor);
+		return clsUser(_enMode::eUpdateMode, vUser[0], vUser[1], vUser[2], vUser[3], vUser[4], vUser[5], stoi(vUser[6]));
+	}
+
+	static clsUser GetEmptyUserObject()
+	{
+		return clsUser(_enMode::eEmptyMode, "", "", "", "", "", "", 0);
+	}
+
+	string _ConverUserObjectToLine(clsUser User, string Sparetor = "#//#")
+	{
+		string Line;
+		Line += User.FirstName + Sparetor;
+		Line += User.LastName + Sparetor;
+		Line += User.Email + Sparetor;
+		Line += User.Phone + Sparetor;
+		Line += User.UserName + Sparetor;
+		Line += User.Password + Sparetor;
+		Line += to_string(User.Permissions) + Sparetor;
+		return Line;
+	}
+
+	void _SaveUserDataToFile(vector <clsUser> vUser, string FileName = "User.txt")
+	{
+		fstream MyFile;
+		MyFile.open(FileName,ios::out);
+		if (MyFile.is_open())
+		{
+			for (clsUser& U : vUser)
+			{
+				string Line = _ConverUserObjectToLine(U);
+
+					MyFile << Line << endl;
+			}
+			MyFile.close();
+		}
+
+	}
+
+	void _Update()
+	{
+		vector <clsUser> vUser = _LoadUserDataFromFile();
+		for (clsUser& U : vUser)
+		{
+			if (U.UserName == _UserName)
+			{
+				U = *this;
+			}
+		}
+
+		_SaveUserDataToFile(vUser);
+	}
+
+	static vector <clsUser> _LoadUserDataFromFile(string FileName = "User.txt")
+	{
+		vector <clsUser> vUser;
+		fstream MyFile;
+		MyFile.open(FileName, ios::in);
+		if (MyFile.is_open())
+		{
+			string Line;
+			while (getline(MyFile, Line))
+			{
+				clsUser User = ConvertLinetoUserObject(Line);
+
+				vUser.push_back(User);
+			}
+			MyFile.close();
+		}
+		return vUser;
+	}
+	void _SaveDelUserDataToFile(vector <clsUser> vUser, string FileName = "User.txt")
+	{
+		fstream MyFile;
+		MyFile.open(FileName, ios::out);
+		if (MyFile.is_open())
+		{
+			for (clsUser& U : vUser)
+			{
+				if (U._MarkForDeleted == false)
+				{
+					string Line = _ConverUserObjectToLine(U);
+
+					MyFile << Line << endl;
+				}
+			}
+			MyFile.close();
+		}
+
+	}
+
+	void _SaveAddNewUserDataToFile(string Line , string FileName = "User.txt")
+	{
+		fstream MyFile;
+		MyFile.open(FileName, ios::out | ios::app);
+		if (MyFile.is_open())
+		{
+			MyFile << Line << endl;
+			MyFile.close();
+		}
+
+	}
+
+	void _AddNew()
+	{
+		_SaveAddNewUserDataToFile(_ConverUserObjectToLine(*this));
+	}
+
+public:
+
+	clsUser(_enMode Mode,string FirstName , string LastName , string Email , string Phone , string UserName , string Password , int Permissions) : clsPerson(FirstName,LastName,Email,Phone)
+	{
+		_Mode = Mode;
+		_UserName = UserName;
+		_Password = Password;
+		_Permissions = Permissions;
+	}
+
+	bool IsEmpty()
+	{
+		return (_Mode == _enMode::eEmptyMode);
+	}
+
+	_enMode GetMode()
+	{
+		return _Mode;
+	}
+
+	void SetUserName(string UserName)
+	{
+		_UserName = UserName;
+	}
+
+	string GetUserName()
+	{
+		return _UserName;
+	}
+
+	__declspec(property(get = GetUserName, put = SetUserName)) string UserName;
+
+	void SetPassword(string Password)
+	{
+		_Password = Password;
+	}
+
+	string GetPassword()
+	{
+		return _Password;
+	}
+
+	__declspec(property(get = GetPassword, put = SetPassword)) string Password;
+
+	void SetPermissions(short Permissions)
+	{
+		_Permissions = Permissions;
+	}
+
+	short GetPermissions()
+	{
+		return _Permissions;
+	}
+
+	__declspec(property(get = GetPermissions, put = SetPermissions)) short Permissions;
+
+	static clsUser Find(string UserName, string FileName = "User.txt")
+	{
+		fstream MyFile;
+		MyFile.open(FileName, ios::in);
+		if (MyFile.is_open())
+		{
+			string Line;
+			while (getline(MyFile, Line))
+			{
+				clsUser User = ConvertLinetoUserObject(Line);
+				if (User.UserName == UserName)
+				{
+					MyFile.close();
+					return User;
+				}
+			}
+		}
+
+		return GetEmptyUserObject();
+	}
+
+	static clsUser Find(string UserName, string Password, string FileName = "User.txt")
+	{
+		fstream MyFile;
+		MyFile.open(FileName, ios::in);
+		if (MyFile.is_open())
+		{
+			string Line;
+			while (getline(MyFile, Line))
+			{
+				clsUser User = ConvertLinetoUserObject(Line);
+				if (User.UserName == UserName && User.Password == Password)
+				{
+					MyFile.close();
+					return User;
+				}
+			}
+		}
+
+		return GetEmptyUserObject();
+	}
+
+	static bool IsUserExist(string UserName)
+	{
+		clsUser User = clsUser::Find(UserName);
+		return (!User.IsEmpty());
+	}
+
+	enum enSaveResults { SaveFileEmptyModeObject = 0, SaveSuccssesfuly = 1, SaveFailAccountNumberExist = 2 };
+
+	enSaveResults Save()
+	{
+		switch (_Mode)
+		{
+		case _enMode::eEmptyMode:
+			return enSaveResults::SaveFileEmptyModeObject;
+
+		case _enMode::eUpdateMode:
+
+			_Update();
+
+			return enSaveResults::SaveSuccssesfuly;
+
+		case _enMode::eAddNewMode:
+
+			if (clsUser::IsUserExist(_UserName))
+			{
+				return enSaveResults::SaveFailAccountNumberExist;
+			}
+			else
+			{
+				_AddNew();
+
+				return enSaveResults::SaveSuccssesfuly;
+			}
+		}
+	}
+
+	bool DeleteUser()
+	{
+		vector <clsUser> vUser = _LoadUserDataFromFile();
+		for (clsUser& U : vUser)
+		{
+			if (U.UserName == UserName)
+			{
+				U._MarkForDeleted = true;
+				break;
+			}
+			
+		}
+		_SaveDelUserDataToFile(vUser);
+
+		*this = GetEmptyUserObject();
+		return true;
+	}
+
+	static clsUser GetAddNewUserObject(string UserName)
+	{
+		return clsUser(_enMode::eAddNewMode, "", "", "", "",UserName,"", 0);
+	}
+
+	static vector <clsUser>  GetUserList()
+	{
+		return _LoadUserDataFromFile();
+	}
+
+	static string Tabs(short t)
+	{
+		string Tap = "";
+
+		for (short i = 1; i < t; i++)
+		{
+			Tap = "\t";
+			cout << Tap;
+		}
+		return Tap;
+	}
+
+	static enum enMainMenuePermissions {eAll = -1, pListClients = 1, pAddNewClient = 2, pDeleteClient = 4,pUpdateClients = 8, pFindClient = 16, pTranactions = 32, pManageUsers = 64};
+
+};
+

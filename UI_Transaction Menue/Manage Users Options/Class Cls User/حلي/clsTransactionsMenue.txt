@@ -1,0 +1,100 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsInputValidate.h"
+#include "clsDeposit.h"
+#include"clsWithdraw.h"
+using namespace std;
+
+class clsTransactionsMenue : protected clsScreen
+{
+private:
+
+	enum _enTransactionsMainMenue { eDeposit = 1 , eWithdraw = 2 , eTotalBalance = 3 , eMainMenue = 4 };
+
+	static short _ReadMainMenueOption()
+	{
+		short Choice = 0;
+
+		cout << setw(37) << left << "" << "Choose what do you want to do [1 to 8] ? ", Choice = clsInputValidate::ReadShortNumberBetween(1, 8, "\nInvalid Number , Enter Again !");
+		return Choice;
+	}
+	
+	static void _ShowDepositClientScreen()
+	{
+		//cout << "\nDeposit Client Screen Will be here...\n";
+		clsDeposit::ShowDepositScreen();
+	}
+
+	static void _ShowWithdrawClientScreen()
+	{
+		//cout << "\nWithdraw Client Screen Will be here...\n";
+		clsWithdraw::ShowWithdrawScreen();
+	}
+
+	static void _ShowTotalBalanceClientScreen()
+	{
+		cout << "\nTotal Balance Client Screen Will be here...\n";
+	}
+
+	static  void _GoBackToTransactionsMainMenue()
+	{
+		cout << setw(37) << left << "" << "\n\tPress any key to go back to Transactions Menue...\n";
+
+		system("pause>0");
+		ShowTransactionsMenue();
+	}
+
+	static void _PerFormTransactionsMainMenueOption(_enTransactionsMainMenue TransactionsMainMenueChoice)
+	{
+		switch (TransactionsMainMenueChoice)
+		{
+		case _enTransactionsMainMenue::eDeposit:
+		{
+			system("cls");
+			_ShowDepositClientScreen();
+			_GoBackToTransactionsMainMenue();
+		}
+		break;
+		case _enTransactionsMainMenue::eWithdraw:
+		{
+			system("cls");
+			_ShowWithdrawClientScreen();
+			_GoBackToTransactionsMainMenue();
+		}
+		break;
+		case _enTransactionsMainMenue::eTotalBalance:
+		{
+			system("cls");
+			_ShowTotalBalanceClientScreen();
+			_GoBackToTransactionsMainMenue();
+		}
+		break;
+		case _enTransactionsMainMenue::eMainMenue:
+		{
+			break;
+		}
+		break;
+		}
+	}
+
+public:
+
+	static void ShowTransactionsMenue()
+	{
+		system("cls");
+		_DrawScreenHeader("\t\tTransactios Screen");
+
+		cout << setw(37) << left << "" << "=====================================\n";
+		cout << setw(37) << left << "" << "\t\tTransactions Menue\n";
+		cout << setw(37) << left << "" << "=====================================\n";
+		cout << setw(37) << left << "" << "[1] Deposit\n";
+		cout << setw(37) << left << "" << "[2] Withdraw\n";
+		cout << setw(37) << left << "" << "[3] Total Balance\n";
+		cout << setw(37) << left << "" << "[4] Main Menue\n";
+		cout << setw(37) << left << "" << "=====================================\n";
+		_PerFormTransactionsMainMenueOption((_enTransactionsMainMenue)_ReadMainMenueOption());
+	}
+
+};
+

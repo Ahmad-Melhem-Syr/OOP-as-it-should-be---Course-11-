@@ -1,0 +1,165 @@
+#pragma once
+#include <iostream>
+#include "clsScreen.h"
+#include "clsInputValidate.h"
+#include "clsUser.h"
+
+class clsUpdateUser : protected clsScreen
+{
+private:
+
+    static void _ReadClientInfo(clsUser& UpdateUser)
+    {
+
+        cout << "\nEnter FirstName : ";
+        UpdateUser.FirstName = clsInputValidate::ReadString();
+
+        cout << "\nEnter LastName  : ";
+        UpdateUser.LastName = clsInputValidate::ReadString();
+
+        cout << "\nEnter Email     : ";
+        UpdateUser.Email = clsInputValidate::ReadString();
+
+        cout << "\nEnter Phone     : ";
+        UpdateUser.Phone = clsInputValidate::ReadString();
+
+        cout << "\nEnter Password  : ";
+        UpdateUser.Password = clsInputValidate::ReadString();
+
+        cout << "\nEnter Permissions: ";
+        UpdateUser.Permissions = ReadPermissionsToSet();
+    }
+
+    static int ReadPermissionsToSet()
+    {
+
+        int Permissions = 0;
+        char Answer = 'n';
+
+
+        cout << "\n\nDo you want to give full access? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            return -1;
+        }
+
+        cout << "\nDo you want to give access to : \n ";
+
+        cout << "\nShow Client List? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+
+
+            Permissions += clsUser::enMainMenuePermissions::pListClients;
+        }
+
+
+        cout << "\nAdd New Client? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enMainMenuePermissions::pAddNewClient;
+        }
+
+        cout << "\nDelete Client? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enMainMenuePermissions::pDeleteClient;
+        }
+
+        cout << "\nUpdate Client? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enMainMenuePermissions::pUpdateClients;
+        }
+
+        cout << "\nFind Client? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enMainMenuePermissions::pFindClient;
+        }
+
+        cout << "\nTransactions? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enMainMenuePermissions::pTranactions;
+        }
+
+        cout << "\nManage Users? y/n? ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+        {
+            Permissions += clsUser::enMainMenuePermissions::pManageUsers;
+        }
+
+
+        return (Permissions == 127) ? Permissions = -1 : Permissions;
+
+    }
+
+    static void _PrintUser(clsUser User)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << User.FirstName;
+        cout << "\nLastName    : " << User.LastName;
+        cout << "\nFull Name   : " << User.FullName();
+        cout << "\nEmail       : " << User.Email;
+        cout << "\nPhone       : " << User.Phone;
+        cout << "\nUser Name   : " << User.UserName;
+        cout << "\nPassword    : " << User.Password;
+        cout << "\nPermissions : " << User.Permissions;
+        cout << "\n___________________\n";
+
+    }
+
+public:
+
+    static void UpdateUser()
+    {
+        string UserName;
+        string Title = "\t\tUpdate User ";
+        _DrawScreenHeader(Title);
+
+        cout << "\nPlease Enter User Name ? ", UserName = clsInputValidate::ReadString();
+
+        while (!clsUser::IsUserExist(UserName))
+        {
+            cout << "\nUser Name is not found, choose another one: ";
+            UserName = clsInputValidate::ReadString();
+        }
+
+        clsUser UpdateUser = clsUser::Find(UserName);
+        _PrintUser(UpdateUser);
+
+        cout << "\n\nUpdate User Info:";
+        cout << "\n____________________\n";
+
+        _ReadClientInfo(UpdateUser);
+
+        clsUser::enSaveResults SaveResult = UpdateUser.Save();
+
+        switch (SaveResult)
+        {
+        case clsUser::enSaveResults::SaveFileEmptyModeObject:
+        {
+            cout << "\nError User was not saved because it's Empty";
+        }
+        break;
+        case clsUser::enSaveResults::SaveSuccssesfuly:
+        {
+            cout << "\nUser Updated Successfully :-)\n";
+            _PrintUser(UpdateUser);
+        }
+        break;
+        }
+    }
+
+};
+

@@ -1,0 +1,93 @@
+#pragma once
+#include <iostream>
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
+#include "clsScreen.h"
+using namespace std;
+
+
+class clsAddNewClient : protected clsScreen
+{
+private:
+    static void _ReadClientInfo(clsBankClient& UpdateClient)
+    {
+
+        cout << "\nEnter FirstName: ";
+        UpdateClient.FirstName = clsInputValidate::ReadString();
+
+        cout << "\nEnter LastName: ";
+        UpdateClient.LastName = clsInputValidate::ReadString();
+
+        cout << "\nEnter Email: ";
+        UpdateClient.Email = clsInputValidate::ReadString();
+
+        cout << "\nEnter Phone: ";
+        UpdateClient.Phone = clsInputValidate::ReadString();
+
+        cout << "\nEnter PinCode: ";
+        UpdateClient.PinCode = clsInputValidate::ReadString();
+
+        cout << "\nEnter Account Balance: ";
+        UpdateClient.AccountBalance = clsInputValidate::ReadFloatNumber();
+    }
+
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << Client.FirstName;
+        cout << "\nLastName    : " << Client.LastName;
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nEmail       : " << Client.Email;
+        cout << "\nPhone       : " << Client.Phone;
+        cout << "\nAcc. Number : " << Client.AccountNumber;
+        cout << "\nPassword    : " << Client.PinCode;
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
+
+    }
+
+public:
+    static void AddNewClient()
+    {
+        string Title = "\t\tAdd New Client ";
+        _DrawScreenHeader(Title);
+        string AccountNumber;
+
+        cout << "\nPlease Enter Client Account Number ? ", AccountNumber = clsInputValidate::ReadString();
+
+        while (clsBankClient::IsEmptyExist(AccountNumber))
+        {
+            cout << "\nAccount number is found, choose another one: ";
+            AccountNumber = clsInputValidate::ReadString();
+        }
+
+        clsBankClient AddNewClient = clsBankClient::GetAddNewClientObject(AccountNumber);
+        _ReadClientInfo(AddNewClient);
+
+        clsBankClient::enSaveResult SaveResult = AddNewClient.Save();
+        
+        switch (SaveResult)
+        {
+        case clsBankClient::enSaveResult::SaveFileEmptyModeObject:
+        {
+            cout << "\nError Account was not saved because its Empty ";
+        }
+        break;
+        case clsBankClient::enSaveResult::SaveFailAccountNumberExist:
+        {
+            cout << "\nAccount Number is found , choose another one . ";
+        }
+        break;
+        case clsBankClient::enSaveResult::SaveSuccssesfuly:
+        {
+            _PrintClient(AddNewClient);
+            cout << "\nAdd New Client Sucssesfuly :-) " << endl;
+        }
+        break;
+        }
+
+    }
+
+};
+
